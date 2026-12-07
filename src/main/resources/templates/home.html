@@ -1,0 +1,76 @@
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Java MVC • Live WebGL AR Camera</span>
+      <h1>Design Your Room in Real-Time 3D Augmented Reality</h1>
+      <p class="hero-lead">
+        Browse curated interior spaces—<strong>Kitchen, Dining, Living Room, Bedroom, Office, and Bathroom</strong>—pick any furniture design, and open your live camera to inspect, <strong>rotate 360°</strong>, and resize (<strong>−Size / +Size</strong>) in 3D space.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog-browser" class="btn btn-primary">Explore Room Options</a>
+        <a href="/ar?itemId=kitchen-island" class="btn btn-outline">Open AR Camera Now</a>
+      </div>
+      <div class="hero-steps">
+        <div class="step-chip"><span>1</span> Pick Room (Kitchen, Dining…)</div>
+        <div class="step-chip"><span>2</span> Choose Design Image</div>
+        <div class="step-chip"><span>3</span> Rotate &amp; Resize in 3D Camera</div>
+      </div>
+    </div>
+
+    <div class="hero-visual-card">
+      <div class="hero-preview-frame">
+        <img src="/static/images/kitchen-island.svg" alt="Carrara Marble Kitchen Island 3D AR Preview" />
+        <div class="hero-ar-overlay">
+          <span class="ar-pill"><i class="dot"></i> 3D AR Camera Ready</span>
+          <div class="mini-controls-preview">
+            <span>⟲ Rotate</span>
+            <span>− Size</span>
+            <span>+ Size</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Room Categories</span>
+        <h2>Select an Interior Space</h2>
+      </div>
+      <a href="/catalog" class="text-link">View full catalog →</a>
+    </div>
+    <div class="rooms-grid">
+      {{categoryCardsHtml}}
+    </div>
+  </div>
+</section>
+
+<section id="catalog-browser" class="catalog-section">
+  <div class="container">
+    <div class="section-head catalog-head">
+      <div>
+        <span class="section-kicker">Step 2 • Choose an Interior Image</span>
+        <h2>{{selectedCategoryName}} <span class="count-badge" id="visibleCount">{{totalItemsCount}}</span></h2>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="catalogSearchInput" value="{{searchQuery}}" placeholder="Search kitchen island, dining table, sofa..." aria-label="Search interior items" />
+      </div>
+    </div>
+
+    <div class="category-pills" id="categoryPills">
+      {{categoryTabsHtml}}
+    </div>
+
+    <div class="items-grid" id="itemsGrid">
+      {{itemsGridHtml}}
+    </div>
+  </div>
+</section>
+
+<script src="/static/js/catalog.js"></script>

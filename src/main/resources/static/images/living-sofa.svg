@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270">
+  <ellipse cx="180" cy="218" rx="140" ry="18" fill="#000" opacity="0.1"/>
+  <!-- Wooden Legs -->
+  <line x1="62" y1="186" x2="56" y2="210" stroke="#5d422e" stroke-width="7" stroke-linecap="round"/>
+  <line x1="298" y1="186" x2="304" y2="210" stroke="#5d422e" stroke-width="7" stroke-linecap="round"/>
+  <!-- Sofa Base -->
+  <rect x="46" y="162" width="268" height="26" rx="6" fill="#5d422e"/>
+  <!-- Backrest Cushions -->
+  <rect x="64" y="88" width="76" height="58" rx="10" fill="#dfd8cd" stroke="#c4baab"/>
+  <rect x="142" y="88" width="76" height="58" rx="10" fill="#dfd8cd" stroke="#c4baab"/>
+  <rect x="220" y="88" width="76" height="58" rx="10" fill="#dfd8cd" stroke="#c4baab"/>
+  <!-- Seat Cushions -->
+  <rect x="64" y="138" width="76" height="30" rx="8" fill="#ece6dc" stroke="#c4baab"/>
+  <rect x="142" y="138" width="76" height="30" rx="8" fill="#ece6dc" stroke="#c4baab"/>
+  <rect x="220" y="138" width="76" height="30" rx="8" fill="#ece6dc" stroke="#c4baab"/>
+  <!-- Armrests -->
+  <rect x="40" y="112" width="28" height="64" rx="10" fill="#d6cec1" stroke="#b8ae9f"/>
+  <rect x="292" y="112" width="28" height="64" rx="10" fill="#d6cec1" stroke="#b8ae9f"/>
+  <!-- Accent Throw Pillow -->
+  <rect x="76" y="112" width="28" height="28" rx="6" transform="rotate(-12 90 126)" fill="#b45309" opacity="0.85"/>
+</svg>

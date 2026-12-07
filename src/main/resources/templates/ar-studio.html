@@ -1,0 +1,138 @@
+<section class="ar-studio-shell" data-item-id="{{itemId}}" data-model-type="{{itemModelType}}">
+  <div class="ar-viewport" id="arViewport">
+    <!-- Live Camera Feed Layer -->
+    <video id="arCameraVideo" class="ar-camera-video" autoplay playsinline muted></video>
+
+    <!-- Graceful Virtual Room Backdrop (active when camera is unavailable or toggled) -->
+    <div id="virtualRoomBackdrop" class="virtual-room-backdrop">
+      <img id="uploadedRoomImg" class="uploaded-room-img" alt="Room backdrop" />
+      <div class="virtual-room-gradient"></div>
+      <div class="virtual-room-grid"></div>
+    </div>
+
+    <!-- Real-Time 3D WebGL Object Layer -->
+    <canvas id="arWebglCanvas" class="ar-webgl-canvas"></canvas>
+
+    <!-- Top Floating HUD -->
+    <div class="ar-hud-top">
+      <div class="ar-item-pill">
+        <img src="{{itemImagePath}}" alt="{{itemName}}" class="ar-item-thumb" />
+        <div class="ar-item-meta">
+          <span class="ar-cat-tag">{{itemCategoryName}} • 3D AR Model</span>
+          <h1>{{itemName}}</h1>
+          <small>{{itemDimensions}} • {{itemMaterial}}</small>
+        </div>
+      </div>
+
+      <div class="ar-top-actions">
+        <div class="camera-status-badge" id="cameraStatusBadge">
+          <span class="status-dot"></span>
+          <span id="cameraStatusText">Starting AR Camera…</span>
+        </div>
+        <button type="button" class="hud-btn" id="btnToggleCamera" title="Retry or switch camera">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span id="btnCameraLabel">Retry Camera</span>
+        </button>
+        <label class="hud-btn" title="Upload a photo of your room if camera is off">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          Room Photo
+          <input type="file" id="roomPhotoInput" accept="image/*" hidden />
+        </label>
+        <a href="/catalog" class="hud-btn hud-btn-light">← Change Item</a>
+      </div>
+    </div>
+
+    <!-- Gesture Hint Pill -->
+    <div class="ar-gesture-hint" id="arGestureHint">
+      Drag on 3D object to rotate • Use <strong>− Size / + Size</strong> or Rotate buttons below
+    </div>
+
+    <!-- Bottom Floating 3D Control Dock (Rotate, -Size, +Size) -->
+    <div class="ar-control-dock">
+      <div class="dock-section dock-rotate">
+        <div class="dock-label">
+          <span>3D Rotate</span>
+          <strong id="rotationReadout">{{initialRotationDeg}}°</strong>
+        </div>
+        <div class="dock-btn-row">
+          <button type="button" class="ctrl-btn" id="btnRotateLeft" title="Rotate Left">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            Rotate Left
+          </button>
+          <input type="range" id="rotationSlider" min="0" max="360" step="1" value="{{initialRotationDeg}}" aria-label="3D Rotation Angle" />
+          <button type="button" class="ctrl-btn" id="btnRotateRight" title="Rotate Right">
+            Rotate Right
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="dock-section dock-size">
+        <div class="dock-label">
+          <span>3D Size</span>
+          <strong id="scaleReadout">{{initialScalePercent}}%</strong>
+        </div>
+        <div class="dock-btn-row">
+          <button type="button" class="ctrl-btn ctrl-btn-size" id="btnSizeDown" title="Decrease Size (-Size)">
+            − Size
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn-size ctrl-btn-primary" id="btnSizeUp" title="Increase Size (+Size)">
+            + Size
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="dock-section dock-tools">
+        <div class="dock-label">
+          <span>Placement &amp; Capture</span>
+          <strong id="modeReadout">Rotate Drag</strong>
+        </div>
+        <div class="dock-btn-row">
+          <button type="button" class="ctrl-btn" id="btnToggleDragMode" title="Switch between dragging to rotate vs dragging to move position">
+            Move Pos
+          </button>
+          <button type="button" class="ctrl-btn" id="btnReset3D" title="Reset rotation and size">
+            Reset
+          </button>
+          <button type="button" class="ctrl-btn" id="btnSaveState" title="Save AR state to Java MVC server">
+            Save
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn-capture" id="btnCaptureSnapshot" title="Download AR photo">
+            Snapshot
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Item Switcher Strip -->
+  <div class="ar-quick-switcher">
+    <div class="container switcher-inner">
+      <span class="switcher-title">Switch 3D Item:</span>
+      <div class="switcher-track">
+        {{quickSwitcherHtml}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.AR_SELECTED_ITEM = {{itemJson}};
+  window.AR_INITIAL_STATE = {{initialStateJson}};
+</script>
+<script src="/static/js/ar-engine.js"></script>

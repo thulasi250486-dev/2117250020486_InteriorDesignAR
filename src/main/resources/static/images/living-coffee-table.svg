@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270">
+  <ellipse cx="180" cy="212" rx="115" ry="20" fill="#000" opacity="0.1"/>
+  <!-- Travertine Cylindrical Legs -->
+  <rect x="106" y="136" width="54" height="66" rx="8" fill="#c7bba8" stroke="#a69884"/>
+  <rect x="200" y="136" width="54" height="66" rx="8" fill="#b8ac99" stroke="#a69884"/>
+  <!-- Round Travertine Tabletop -->
+  <ellipse cx="180" cy="134" rx="116" ry="30" fill="#d5cbb9" stroke="#a69884"/>
+  <ellipse cx="180" cy="124" rx="116" ry="30" fill="#eae3d5" stroke="#c5baa7"/>
+  <!-- Decor Book & Bowl -->
+  <rect x="128" y="114" width="48" height="12" rx="2" fill="#57534e"/>
+  <ellipse cx="212" cy="118" rx="20" ry="7" fill="#b45309" opacity="0.85"/>
+</svg>

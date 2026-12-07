@@ -1,0 +1,62 @@
+<section class="catalog-banner">
+  <div class="container">
+    <span class="eyebrow">System Design</span>
+    <h1>Java &amp; MVC Architecture Overview</h1>
+    <p>SpatiaAR follows a strict Model–View–Controller separation powered by a lightweight Java HTTP Front Controller.</p>
+  </div>
+</section>
+
+<section class="arch-section">
+  <div class="container">
+    <div class="arch-grid">
+      <article class="arch-card">
+        <span class="arch-badge model">M — Model</span>
+        <h3>Domain &amp; Data Layer</h3>
+        <p>Defines core entities and business state across <strong>{{categoryCount}} room categories</strong> and <strong>{{itemCount}} 3D furniture models</strong>.</p>
+        <ul>
+          <li><code>model/RoomCategory.java</code></li>
+          <li><code>model/FurnitureItem.java</code></li>
+          <li><code>model/ARTransformState.java</code></li>
+          <li><code>repository/InteriorCatalogRepository.java</code></li>
+          <li><code>service/InteriorDesignService.java</code></li>
+        </ul>
+      </article>
+
+      <article class="arch-card">
+        <span class="arch-badge view">V — View</span>
+        <h3>Templates &amp; 3D WebGL UI</h3>
+        <p>Server-rendered HTML views bound by <code>ViewRenderer</code> paired with hardware-accelerated WebGL 3D camera rendering.</p>
+        <ul>
+          <li><code>view/ViewRenderer.java</code></li>
+          <li><code>templates/layout.html</code> &amp; <code>home.html</code></li>
+          <li><code>templates/catalog.html</code> &amp; <code>ar-studio.html</code></li>
+          <li><code>static/js/ar-engine.js</code> (Camera + 3D Mesh)</li>
+        </ul>
+      </article>
+
+      <article class="arch-card">
+        <span class="arch-badge controller">C — Controller</span>
+        <h3>Routing &amp; Request Handlers</h3>
+        <p>Central Front Controller dispatches browser pages and JSON API calls to dedicated Java controllers.</p>
+        <ul>
+          <li><code>core/MvcRouter.java</code></li>
+          <li><code>controller/HomeController.java</code></li>
+          <li><code>controller/CatalogController.java</code></li>
+          <li><code>controller/ARStudioController.java</code></li>
+          <li><code>controller/ApiController.java</code></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="api-panel">
+      <h3>Live Java MVC REST Endpoints</h3>
+      <div class="api-endpoints">
+        <a href="/api/categories" target="_blank" class="endpoint-chip"><span>GET</span> /api/categories</a>
+        <a href="/api/items" target="_blank" class="endpoint-chip"><span>GET</span> /api/items</a>
+        <a href="/api/items?category=kitchen" target="_blank" class="endpoint-chip"><span>GET</span> /api/items?category=kitchen</a>
+        <a href="/api/ar-state?itemId=kitchen-island" target="_blank" class="endpoint-chip"><span>GET</span> /api/ar-state?itemId=kitchen-island</a>
+        <span class="endpoint-chip post"><span>POST</span> /api/ar-state</span>
+      </div>
+    </div>
+  </div>
+</section>

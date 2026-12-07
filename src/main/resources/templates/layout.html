@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{pageTitle}}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 3 25 9v10l-11 6L3 19V9l11-6Z" />
+            <path d="M3 9l11 6 11-6" />
+            <path d="M14 15v10" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SpatiaAR</strong>
+          <small>Java MVC Interior Studio</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="/" class="nav-link {{navHomeActive}}">Home</a>
+        <a href="/catalog" class="nav-link {{navCatalogActive}}">Rooms Catalog</a>
+        <a href="/ar?itemId=kitchen-island" class="nav-link {{navArActive}}">AR Camera 3D</a>
+        <a href="/architecture" class="nav-link {{navArchActive}}">MVC Architecture</a>
+      </nav>
+
+      <div class="topbar-cta">
+        <a href="/ar?itemId=kitchen-island" class="btn btn-sm btn-accent">Launch AR Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    {{content}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SpatiaAR</strong> — AR-Based Interior Design System built with pure Java &amp; MVC Architecture.
+      </div>
+      <div class="footer-links">
+        <a href="/catalog?category=kitchen">Kitchen</a>
+        <a href="/catalog?category=dining">Dining</a>
+        <a href="/catalog?category=living">Living Room</a>
+        <a href="/catalog?category=bedroom">Bedroom</a>
+        <a href="/architecture">MVC Spec</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270">
+  <ellipse cx="180" cy="232" rx="66" ry="12" fill="#000" opacity="0.1"/>
+  <!-- Backrest -->
+  <path d="M138,52 Q180,38 222,52 L218,88 Q180,78 142,88 Z" fill="#dfd4c5" stroke="#b8a894" stroke-width="1.5"/>
+  <!-- Back Posts -->
+  <line x1="146" y1="84" x2="146" y2="124" stroke="#7c593c" stroke-width="7" stroke-linecap="round"/>
+  <line x1="214" y1="84" x2="214" y2="124" stroke="#7c593c" stroke-width="7" stroke-linecap="round"/>
+  <!-- Legs -->
+  <line x1="146" y1="130" x2="128" y2="226" stroke="#7c593c" stroke-width="7" stroke-linecap="round"/>
+  <line x1="214" y1="130" x2="232" y2="226" stroke="#7c593c" stroke-width="7" stroke-linecap="round"/>
+  <line x1="162" y1="132" x2="152" y2="220" stroke="#63462f" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="198" y1="132" x2="208" y2="220" stroke="#63462f" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Brass Footrest -->
+  <rect x="132" y="188" width="96" height="5" rx="2.5" fill="#c59b49"/>
+  <!-- Seat Cushion -->
+  <ellipse cx="180" cy="126" rx="46" ry="13" fill="#e8dfd1" stroke="#b8a894" stroke-width="1.5"/>
+</svg>
