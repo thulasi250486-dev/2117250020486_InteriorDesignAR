@@ -23,10 +23,14 @@ cd C:\Users\thula\.gemini\antigravity\scratch\ar-interior-design-mvc
 ```
 Then open `http://localhost:8080` in Chrome, Edge, or Firefox (note: `http://localhost` allows live camera access in modern browsers).
 
-## Why GitHub Pages (`github.io`) Cannot Run Java
-GitHub Pages only hosts **static files** (HTML/CSS/JS) and does **not** run a Java backend (`Main.java`, MVC Controllers, `ViewRenderer`, `/api/*`). All of your Java MVC source files are safely stored in your GitHub repository, and to run the **full live Java MVC app + HTTPS mobile AR camera** online, deploy the included `Dockerfile` on a Java/Docker host such as **Render**, **Railway**, or **Koyeb**:
-
-1. Push the repo (including `Dockerfile` and `render.yaml`) to GitHub.
-2. On [Render](https://render.com), click **New + → Web Service** (or **Blueprint**), connect `2117250020486_InteriorDesignAR`, and deploy using **Docker**.
-3. Open your live `https://<app-name>.onrender.com` link on both PC and mobile — the full Java MVC backend and live AR camera will work over HTTPS.
+## Deploying Live Without Docker (Native Java)
+GitHub Pages (`github.io`) only serves static HTML/CSS/JS files and cannot run a Java backend. To host the full Java MVC application online without Docker on a Java cloud service (such as **Railway**, **Koyeb**, or **Render** with a Java/JDK environment):
+- **Build Command:**
+  ```bash
+  mkdir -p out && find src/main/java -name "*.java" > sources.txt && javac -d out @sources.txt && cp -r src/main/resources/* out/
+  ```
+- **Start Command:**
+  ```bash
+  java -cp out com.arinterior.Main
+  ```
 

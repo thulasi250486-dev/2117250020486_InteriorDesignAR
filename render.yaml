@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: spatia-ar-java-mvc
-    runtime: docker
-    plan: free
-    autoDeploy: true
