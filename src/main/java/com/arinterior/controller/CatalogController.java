@@ -26,7 +26,10 @@ public class CatalogController {
     public void showCatalog(HttpRequestContext ctx) throws IOException {
         String categoryId = ctx.getQueryParam("category", "all");
         String query = ctx.getQueryParam("q", "");
+        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, renderCatalogHtml(categoryId, query));
+    }
 
+    public String renderCatalogHtml(String categoryId, String query) throws IOException {
         List<RoomCategory> categories = designService.getCategories();
         List<FurnitureItem> items = designService.getItems(categoryId, query);
 
@@ -49,9 +52,8 @@ public class CatalogController {
         model.put("itemsGridHtml", buildItemsGridHtml(items, categories));
         model.put("totalItemsCount", String.valueOf(items.size()));
 
-        String html = viewRenderer.renderWithLayout(
+        return viewRenderer.renderWithLayout(
                 categoryHeading + " — SpatiaAR", "catalog", "catalog.html", model);
-        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, html);
     }
 
     public static String buildCategoryTabsHtml(List<RoomCategory> categories, String selectedCategory) {

@@ -28,6 +28,10 @@ public class ARStudioController {
 
     public void showArStudio(HttpRequestContext ctx) throws IOException {
         String itemId = ctx.getQueryParam("itemId", "kitchen-island");
+        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, renderArStudioHtml(itemId));
+    }
+
+    public String renderArStudioHtml(String itemId) throws IOException {
         FurnitureItem selectedItem = designService.getItemOrDefault(itemId);
         ARTransformState state = designService.getArState(selectedItem.getId());
         List<FurnitureItem> allItems = designService.getItems("all", "");
@@ -53,9 +57,8 @@ public class ARStudioController {
         model.put("initialRotationDeg", String.format(Locale.US, "%.0f", state.getRotationY()));
         model.put("quickSwitcherHtml", buildQuickSwitcherHtml(allItems, selectedItem.getId()));
 
-        String html = viewRenderer.renderWithLayout(
+        return viewRenderer.renderWithLayout(
                 selectedItem.getName() + " — 3D AR Studio", "ar", "ar-studio.html", model);
-        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, html);
     }
 
     private String buildQuickSwitcherHtml(List<FurnitureItem> items, String activeItemId) {

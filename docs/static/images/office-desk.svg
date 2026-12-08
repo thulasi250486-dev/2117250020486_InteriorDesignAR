@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270">
+  <ellipse cx="180" cy="224" rx="130" ry="16" fill="#000" opacity="0.1"/>
+  <!-- Monitor -->
+  <rect x="128" y="54" width="104" height="62" rx="5" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+  <rect x="134" y="60" width="92" height="48" rx="2" fill="#3b82f6" opacity="0.22"/>
+  <rect x="174" y="116" width="12" height="18" fill="#52525b"/>
+  <rect x="154" y="132" width="52" height="5" rx="2" fill="#71717a"/>
+  <!-- Desk Legs -->
+  <line x1="76" y1="146" x2="76" y2="218" stroke="#27272a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="284" y1="146" x2="284" y2="218" stroke="#27272a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Drawer Pedestal -->
+  <rect x="218" y="146" width="58" height="56" rx="3" fill="#5b3b24"/>
+  <line x1="224" y1="174" x2="270" y2="174" stroke="#3f2716" stroke-width="2"/>
+  <!-- Walnut Desktop -->
+  <rect x="54" y="136" width="252" height="12" rx="3" fill="#8b5d3b" stroke="#684329"/>
+</svg>

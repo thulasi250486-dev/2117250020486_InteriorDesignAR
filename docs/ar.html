@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrara Marble Kitchen Island — 3D AR Studio</title>
+  <link rel="stylesheet" href="./static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 3 25 9v10l-11 6L3 19V9l11-6Z" />
+            <path d="M3 9l11 6 11-6" />
+            <path d="M14 15v10" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SpatiaAR</strong>
+          <small>Java MVC Interior Studio</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link ">Home</a>
+        <a href="./catalog.html" class="nav-link ">Rooms Catalog</a>
+        <a href="./ar.html?itemId=kitchen-island" class="nav-link active">AR Camera 3D</a>
+        <a href="./architecture.html" class="nav-link ">MVC Architecture</a>
+      </nav>
+
+      <div class="topbar-cta">
+        <a href="./ar.html?itemId=kitchen-island" class="btn btn-sm btn-accent">Launch AR Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="ar-studio-shell" data-item-id="kitchen-island" data-model-type="kitchen-island">
+  <div class="ar-viewport" id="arViewport">
+    <!-- Live Camera Feed Layer -->
+    <video id="arCameraVideo" class="ar-camera-video" autoplay playsinline muted></video>
+
+    <!-- Graceful Virtual Room Backdrop (active when camera is unavailable or toggled) -->
+    <div id="virtualRoomBackdrop" class="virtual-room-backdrop">
+      <img id="uploadedRoomImg" class="uploaded-room-img" alt="Room backdrop" />
+      <div class="virtual-room-gradient"></div>
+      <div class="virtual-room-grid"></div>
+    </div>
+
+    <!-- Real-Time 3D WebGL Object Layer -->
+    <canvas id="arWebglCanvas" class="ar-webgl-canvas"></canvas>
+
+    <!-- Top Floating HUD -->
+    <div class="ar-hud-top">
+      <div class="ar-item-pill">
+        <img src="./static/images/kitchen-island.svg" alt="Carrara Marble Kitchen Island" class="ar-item-thumb" />
+        <div class="ar-item-meta">
+          <span class="ar-cat-tag">Kitchen • 3D AR Model</span>
+          <h1>Carrara Marble Kitchen Island</h1>
+          <small>220 x 95 x 90 cm • Carrara Marble &amp; Matte Oak</small>
+        </div>
+      </div>
+
+      <div class="ar-top-actions">
+        <div class="camera-status-badge" id="cameraStatusBadge">
+          <span class="status-dot"></span>
+          <span id="cameraStatusText">Starting AR Camera…</span>
+        </div>
+        <button type="button" class="hud-btn" id="btnToggleCamera" title="Retry or switch camera">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span id="btnCameraLabel">Retry Camera</span>
+        </button>
+        <label class="hud-btn" title="Upload a photo of your room if camera is off">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          Room Photo
+          <input type="file" id="roomPhotoInput" accept="image/*" hidden />
+        </label>
+        <a href="./catalog.html" class="hud-btn hud-btn-light">← Change Item</a>
+      </div>
+    </div>
+
+    <!-- Gesture Hint Pill -->
+    <div class="ar-gesture-hint" id="arGestureHint">
+      Drag on 3D object to rotate • Use <strong>− Size / + Size</strong> or Rotate buttons below
+    </div>
+
+    <!-- Bottom Floating 3D Control Dock (Rotate, -Size, +Size) -->
+    <div class="ar-control-dock">
+      <div class="dock-section dock-rotate">
+        <div class="dock-label">
+          <span>3D Rotate</span>
+          <strong id="rotationReadout">25°</strong>
+        </div>
+        <div class="dock-btn-row">
+          <button type="button" class="ctrl-btn" id="btnRotateLeft" title="Rotate Left">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            Rotate Left
+          </button>
+          <input type="range" id="rotationSlider" min="0" max="360" step="1" value="25" aria-label="3D Rotation Angle" />
+          <button type="button" class="ctrl-btn" id="btnRotateRight" title="Rotate Right">
+            Rotate Right
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="dock-section dock-size">
+        <div class="dock-label">
+          <span>3D Size</span>
+          <strong id="scaleReadout">100%</strong>
+        </div>
+        <div class="dock-btn-row">
+          <button type="button" class="ctrl-btn ctrl-btn-size" id="btnSizeDown" title="Decrease Size (-Size)">
+            − Size
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn-size ctrl-btn-primary" id="btnSizeUp" title="Increase Size (+Size)">
+            + Size
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="dock-section dock-tools">
+        <div class="dock-label">
+          <span>Placement &amp; Capture</span>
+          <strong id="modeReadout">Rotate Drag</strong>
+        </div>
+        <div class="dock-btn-row">
+          <button type="button" class="ctrl-btn" id="btnToggleDragMode" title="Switch between dragging to rotate vs dragging to move position">
+            Move Pos
+          </button>
+          <button type="button" class="ctrl-btn" id="btnReset3D" title="Reset rotation and size">
+            Reset
+          </button>
+          <button type="button" class="ctrl-btn" id="btnSaveState" title="Save AR state to Java MVC server">
+            Save
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn-capture" id="btnCaptureSnapshot" title="Download AR photo">
+            Snapshot
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Item Switcher Strip -->
+  <div class="ar-quick-switcher">
+    <div class="container switcher-inner">
+      <span class="switcher-title">Switch 3D Item:</span>
+      <div class="switcher-track">
+        <a href="./ar.html?itemId=kitchen-island" class="switcher-chip active" title="Carrara Marble Kitchen Island"><img src="./static/images/kitchen-island.svg" alt="" /><span>Carrara Marble Kitchen Island</span></a><a href="./ar.html?itemId=kitchen-cabinet" class="switcher-chip " title="Modular Culinary Wall Unit"><img src="./static/images/kitchen-cabinet.svg" alt="" /><span>Modular Culinary Wall Unit</span></a><a href="./ar.html?itemId=kitchen-barstool" class="switcher-chip " title="Nordic Counter Bar Stool"><img src="./static/images/kitchen-barstool.svg" alt="" /><span>Nordic Counter Bar Stool</span></a><a href="./ar.html?itemId=dining-table" class="switcher-chip " title="Tuscany Solid Oak Dining Set"><img src="./static/images/dining-table.svg" alt="" /><span>Tuscany Solid Oak Dining Set</span></a><a href="./ar.html?itemId=dining-sideboard" class="switcher-chip " title="Fluted Walnut Sideboard"><img src="./static/images/dining-sideboard.svg" alt="" /><span>Fluted Walnut Sideboard</span></a><a href="./ar.html?itemId=dining-chandelier" class="switcher-chip " title="Orbital Brass Chandelier"><img src="./static/images/dining-chandelier.svg" alt="" /><span>Orbital Brass Chandelier</span></a><a href="./ar.html?itemId=living-sofa" class="switcher-chip " title="Atelier Modular Lounge Sofa"><img src="./static/images/living-sofa.svg" alt="" /><span>Atelier Modular Lounge Sofa</span></a><a href="./ar.html?itemId=living-coffee-table" class="switcher-chip " title="Travertine Plinth Coffee Table"><img src="./static/images/living-coffee-table.svg" alt="" /><span>Travertine Plinth Coffee Table</span></a><a href="./ar.html?itemId=living-armchair" class="switcher-chip " title="Sculpted Bouclé Accent Chair"><img src="./static/images/living-armchair.svg" alt="" /><span>Sculpted Bouclé Accent Chair</span></a><a href="./ar.html?itemId=bedroom-bed" class="switcher-chip " title="Serene Platform Queen Bed"><img src="./static/images/bedroom-bed.svg" alt="" /><span>Serene Platform Queen Bed</span></a><a href="./ar.html?itemId=bedroom-wardrobe" class="switcher-chip " title="Fluted Glass Double Wardrobe"><img src="./static/images/bedroom-wardrobe.svg" alt="" /><span>Fluted Glass Double Wardrobe</span></a><a href="./ar.html?itemId=office-desk" class="switcher-chip " title="Minimalist Studio Work Desk"><img src="./static/images/office-desk.svg" alt="" /><span>Minimalist Studio Work Desk</span></a><a href="./ar.html?itemId=office-bookshelf" class="switcher-chip " title="Architectural Grid Bookshelf"><img src="./static/images/office-bookshelf.svg" alt="" /><span>Architectural Grid Bookshelf</span></a><a href="./ar.html?itemId=bath-vanity" class="switcher-chip " title="Floating Stone Vanity &amp; Mirror"><img src="./static/images/bath-vanity.svg" alt="" /><span>Floating Stone Vanity &amp; Mirror</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.AR_SELECTED_ITEM = {"id":"kitchen-island","categoryId":"kitchen","name":"Carrara Marble Kitchen Island","style":"Contemporary Culinary","dimensions":"220 x 95 x 90 cm","material":"Carrara Marble & Matte Oak","priceDisplay":"$2,490","imagePath":"/static/images/kitchen-island.svg","modelType":"kitchen-island","primaryColor":"#EDEAE4","secondaryColor":"#8B6242","description":"Waterfall marble kitchen island featuring fluted oak cabinetry, integrated chrome sink, and twin counter stools."};
+  window.AR_INITIAL_STATE = {"itemId":"kitchen-island","scale":1.00,"rotationY":25.0,"rotationX":18.0,"offsetX":0.000,"offsetY":0.000};
+</script>
+<script src="./static/js/ar-engine.js"></script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SpatiaAR</strong> — AR-Based Interior Design System built with pure Java &amp; MVC Architecture.
+      </div>
+      <div class="footer-links">
+        <a href="./catalog.html?category=kitchen">Kitchen</a>
+        <a href="./catalog.html?category=dining">Dining</a>
+        <a href="./catalog.html?category=living">Living Room</a>
+        <a href="./catalog.html?category=bedroom">Bedroom</a>
+        <a href="./architecture.html">MVC Spec</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -26,7 +26,10 @@ public class HomeController {
     public void showHome(HttpRequestContext ctx) throws IOException {
         String selectedCategory = ctx.getQueryParam("category", "all");
         String query = ctx.getQueryParam("q", "");
+        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, renderHomeHtml(selectedCategory, query));
+    }
 
+    public String renderHomeHtml(String selectedCategory, String query) throws IOException {
         List<RoomCategory> categories = designService.getCategories();
         List<FurnitureItem> items = designService.getItems(selectedCategory, query);
 
@@ -38,19 +41,21 @@ public class HomeController {
         model.put("searchQuery", ViewRenderer.escapeHtml(query));
         model.put("totalItemsCount", String.valueOf(items.size()));
 
-        String html = viewRenderer.renderWithLayout(
+        return viewRenderer.renderWithLayout(
                 "SpatiaAR — AR Interior Design System (Java MVC)", "home", "home.html", model);
-        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, html);
     }
 
     public void showArchitecture(HttpRequestContext ctx) throws IOException {
+        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, renderArchitectureHtml());
+    }
+
+    public String renderArchitectureHtml() throws IOException {
         Map<String, String> model = new HashMap<>();
         model.put("categoryCount", String.valueOf(designService.getCategories().size()));
         model.put("itemCount", String.valueOf(designService.getItems("all", "").size()));
 
-        String html = viewRenderer.renderWithLayout(
+        return viewRenderer.renderWithLayout(
                 "Java MVC Architecture — SpatiaAR", "architecture", "architecture.html", model);
-        HttpResponseWriter.sendHtml(ctx.getExchange(), 200, html);
     }
 
     private String resolveCategoryLabel(List<RoomCategory> categories, String selectedCategory) {

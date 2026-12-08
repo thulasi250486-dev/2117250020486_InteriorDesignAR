@@ -1,5 +1,6 @@
 /**
- * Client-side catalog filter & live search complementing the Java MVC server routes.
+ * Client-side catalog filter & live search complementing the Java MVC server routes
+ * and static GitHub Pages (github.io) navigation.
  */
 (function () {
   const pillsContainer = document.getElementById("categoryPills");
@@ -9,10 +10,20 @@
 
   if (!pillsContainer || !itemsGrid) return;
 
-  let activeCategory = "all";
+  const urlParams = new URLSearchParams(window.location.search);
+  let activeCategory = urlParams.get("category") || "all";
+
   const initialActive = pillsContainer.querySelector(".cat-pill.active");
-  if (initialActive) {
+  if (!urlParams.has("category") && initialActive) {
     activeCategory = initialActive.dataset.category || "all";
+  } else {
+    pillsContainer.querySelectorAll(".cat-pill").forEach((b) => {
+      b.classList.toggle("active", (b.dataset.category || "all") === activeCategory);
+    });
+  }
+
+  if (searchInput && urlParams.get("q")) {
+    searchInput.value = urlParams.get("q");
   }
 
   function applyFilters() {
@@ -53,4 +64,6 @@
   if (searchInput) {
     searchInput.addEventListener("input", applyFilters);
   }
+
+  applyFilters();
 })();

@@ -21,4 +21,13 @@ if (Test-Path $ResourcesSrc) {
     Copy-Item -Path "$ResourcesSrc\*" -Destination $OutDir -Recurse -Force
 }
 
-Write-Host "Build completed successfully into $OutDir"
+Write-Host "Exporting static GitHub Pages bundle to docs/..."
+& java -cp $OutDir com.arinterior.StaticSiteExporter
+if ($LASTEXITCODE -ne 0) {
+    throw "Static site export failed."
+}
+
+New-Item -ItemType File -Path (Join-Path $ProjectRoot ".nojekyll") -Force | Out-Null
+New-Item -ItemType File -Path (Join-Path $ProjectRoot "docs\.nojekyll") -Force | Out-Null
+
+Write-Host "Build completed successfully into $OutDir and docs/"

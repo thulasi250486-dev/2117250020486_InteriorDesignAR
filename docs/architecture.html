@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java MVC Architecture — SpatiaAR</title>
+  <link rel="stylesheet" href="./static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 3 25 9v10l-11 6L3 19V9l11-6Z" />
+            <path d="M3 9l11 6 11-6" />
+            <path d="M14 15v10" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SpatiaAR</strong>
+          <small>Java MVC Interior Studio</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link ">Home</a>
+        <a href="./catalog.html" class="nav-link ">Rooms Catalog</a>
+        <a href="./ar.html?itemId=kitchen-island" class="nav-link ">AR Camera 3D</a>
+        <a href="./architecture.html" class="nav-link active">MVC Architecture</a>
+      </nav>
+
+      <div class="topbar-cta">
+        <a href="./ar.html?itemId=kitchen-island" class="btn btn-sm btn-accent">Launch AR Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="catalog-banner">
+  <div class="container">
+    <span class="eyebrow">System Design</span>
+    <h1>Java &amp; MVC Architecture Overview</h1>
+    <p>SpatiaAR follows a strict Model–View–Controller separation powered by a lightweight Java HTTP Front Controller.</p>
+  </div>
+</section>
+
+<section class="arch-section">
+  <div class="container">
+    <div class="arch-grid">
+      <article class="arch-card">
+        <span class="arch-badge model">M — Model</span>
+        <h3>Domain &amp; Data Layer</h3>
+        <p>Defines core entities and business state across <strong>6 room categories</strong> and <strong>14 3D furniture models</strong>.</p>
+        <ul>
+          <li><code>model/RoomCategory.java</code></li>
+          <li><code>model/FurnitureItem.java</code></li>
+          <li><code>model/ARTransformState.java</code></li>
+          <li><code>repository/InteriorCatalogRepository.java</code></li>
+          <li><code>service/InteriorDesignService.java</code></li>
+        </ul>
+      </article>
+
+      <article class="arch-card">
+        <span class="arch-badge view">V — View</span>
+        <h3>Templates &amp; 3D WebGL UI</h3>
+        <p>Server-rendered HTML views bound by <code>ViewRenderer</code> paired with hardware-accelerated WebGL 3D camera rendering.</p>
+        <ul>
+          <li><code>view/ViewRenderer.java</code></li>
+          <li><code>templates/layout.html</code> &amp; <code>home.html</code></li>
+          <li><code>templates/catalog.html</code> &amp; <code>ar-studio.html</code></li>
+          <li><code>static/js/ar-engine.js</code> (Camera + 3D Mesh)</li>
+        </ul>
+      </article>
+
+      <article class="arch-card">
+        <span class="arch-badge controller">C — Controller</span>
+        <h3>Routing &amp; Request Handlers</h3>
+        <p>Central Front Controller dispatches browser pages and JSON API calls to dedicated Java controllers.</p>
+        <ul>
+          <li><code>core/MvcRouter.java</code></li>
+          <li><code>controller/HomeController.java</code></li>
+          <li><code>controller/CatalogController.java</code></li>
+          <li><code>controller/ARStudioController.java</code></li>
+          <li><code>controller/ApiController.java</code></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="api-panel">
+      <h3>Live Java MVC REST Endpoints</h3>
+      <div class="api-endpoints">
+        <a href="./api/categories.json" target="_blank" class="endpoint-chip"><span>GET</span> /api/categories</a>
+        <a href="./api/items.json" target="_blank" class="endpoint-chip"><span>GET</span> /api/items</a>
+        <a href="./api/items.json" target="_blank" class="endpoint-chip"><span>GET</span> /api/items?category=kitchen</a>
+        <a href="./ar.html?itemId=kitchen-island" target="_blank" class="endpoint-chip"><span>GET</span> /api/ar-state?itemId=kitchen-island</a>
+        <span class="endpoint-chip post"><span>POST</span> /api/ar-state</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SpatiaAR</strong> — AR-Based Interior Design System built with pure Java &amp; MVC Architecture.
+      </div>
+      <div class="footer-links">
+        <a href="./catalog.html?category=kitchen">Kitchen</a>
+        <a href="./catalog.html?category=dining">Dining</a>
+        <a href="./catalog.html?category=living">Living Room</a>
+        <a href="./catalog.html?category=bedroom">Bedroom</a>
+        <a href="./architecture.html">MVC Spec</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
